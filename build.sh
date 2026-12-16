@@ -1,0 +1,15 @@
+#!/bin/bash
+set -e
+cd "$(dirname "$0")"
+app="${YEDU_BUILD_APP:-../叶读.app}"
+lib="$app/Contents/Frameworks"
+mkdir -p "$app/Contents/MacOS" "$lib" "$app/Contents/Resources"
+cp Info.plist "$app/Contents/"
+cp artwork/Yedu.icns "$app/Contents/Resources/"
+cp vendor/libmobi/COPYING "$app/Contents/Resources/libmobi-LGPL.txt"
+cp LICENSE vendor/libmobi/{GPL-3.0.txt,AUTHORS} "$app/Contents/Resources/"
+cp vendor/libmobi/ORIGIN "$app/Contents/Resources/libmobi-source.txt"
+clang -dynamiclib -O2 vendor/libmobi/src/{buffer,compression,debug,index,memory,meta,parse_rawml,read,structure,util,write}.c -lz -install_name @rpath/libmobi.dylib -o "$lib/libmobi.dylib"
+codesign -f -s - "$lib/libmobi.dylib"
+swiftc *.swift -import-objc-header Books.h -I "$(xcrun --show-sdk-path)/usr/include/libxml2" -larchive -L "$lib" -lmobi -Xlinker -rpath -Xlinker @executable_path/../Frameworks -o "$app/Contents/MacOS/Yedu"
+codesign --force -s - "$app"

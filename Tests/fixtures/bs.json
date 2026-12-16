@@ -1,0 +1,30 @@
+[
+  {
+    "title": "测试站",
+    "host": "https://example.org",
+    "queryUrl": "https://example.org/search?q=%s",
+    "queryMethod": 0,
+    "queryParams": "",
+    "queryCharset": 1,
+    "bookAuthorXpath": "//div/a",
+    "bookNameXpath": "//h3/a",
+    "bookMainpageXpath": "//h3/a/@href",
+    "chapterTitleXpath": "//span/div[1]",
+    "chapterUrlXpath": "//span/div[1]/a/@href",
+    "contentXpath": "//body"
+  },
+  {
+    "title": "测试 JSON",
+    "host": "https://example.org",
+    "queryUrl": "https://example.org/search?q=%s",
+    "queryMethod": 0,
+    "queryParams": "",
+    "queryCharset": 1,
+    "bookAuthorXpath": "//div/a",
+    "bookNameXpath": "/data/bookList/*/title",
+    "bookMainpageXpath": "concat('https://example.org/book/', /data/bookList/*/bid)",
+    "chapterTitleXpath": "//span/div[1]",
+    "chapterUrlXpath": "//span/div[1]/a/@href",
+    "contentXpath": "//body"
+  }
+]

@@ -1,0 +1,9 @@
+.DS_Store
+*.app/
+*.dmg
+.build/
+DerivedData/
+*.xcuserstate
+.env*
+*.p12
+*.pem

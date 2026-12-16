@@ -1,0 +1,36 @@
+setbuf(stdout,nil)
+let a=reader
+a.online.root=URL(fileURLWithPath:FileManager.default.currentDirectoryPath).appendingPathComponent("tests/empty")
+a.applicationDidFinishLaunching(Notification(name:Notification.Name("test")))
+func tick(_ d:Double){RunLoop.main.run(until:Date().addingTimeInterval(d))}
+if CommandLine.arguments.count>2 {
+    assert(a.scenes.saved.first?.name=="我的场景")
+    prefs.removePersistentDomain(forName:CommandLine.arguments[1])
+    print("scene restart PASS");exit(0)
+}
+a.show(String(repeating:"山中有风。\n雨落在树叶上。\n",count:150),"试读","test")
+a.jump(200);tick(0.2)
+let before=a.position(),frame=a.w.frame
+a.switchScene(1)
+assert(a.single && a.w.ignoresMouseEvents && a.bg==0)
+a.scenes.saved.append(a.snapshot("我的场景"));a.scenes.persist()
+a.hotAction(5,true);assert(!a.single && a.focus)
+a.switchScene(3);assert(a.single && a.timer != nil)
+let first=a.position()
+tick(2.4)
+print("caption",before,first,a.position())
+assert(a.position()>first)
+a.hotAction(4,true);assert(a.timer==nil)
+a.switchScene(4);assert(a.single && a.bg==0)
+a.switchScene(0);assert(!a.single && !a.w.ignoresMouseEvents && a.w.frame.size==frame.size)
+a.voice.volume=0
+a.paper.setSelectedRange(NSRange(location:0,length:5))
+a.toggleVoice();assert(a.voice.span.length==5 && a.voice.running)
+tick(0.2)
+a.hide();assert(!a.voice.running && !a.w.isVisible)
+a.hotAction(0,true);assert(a.w.isVisible)
+a.controls.checks[3].state = .on;a.changeFlags()
+assert(!a.controls.checks[0].isEnabled)
+a.recover();assert(a.controls.checks[0].isEnabled && a.w.alphaValue==1)
+print("desktop PASS")
+prefs.synchronize()
